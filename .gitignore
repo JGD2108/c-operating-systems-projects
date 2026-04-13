@@ -1,0 +1,10 @@
+metadata.yml
+projects/raid-sector-mapper/raid
+projects/raid-sector-mapper/raid.exe
+projects/raid-sector-mapper/raid*.txt
+projects/text-zip-compressor/tzip
+projects/text-zip-compressor/tzip.exe
+projects/text-zip-compressor/text.tzip
+projects/text-zip-compressor/*.o
+projects/text-zip-compressor/src/*.o
+*.obj
