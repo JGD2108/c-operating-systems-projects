@@ -1,50 +1,97 @@
-# C Systems Programming Projects
+# C Operating Systems Projects
 
-This repository collects a pair of C projects built around systems programming ideas: storage layout mapping, file I/O, concurrency, and compression. The goal is to present coursework in a cleaner GitHub format that is easier to browse, explain, and reuse as portfolio material.
+This repository is a small portfolio of C systems programming work focused on storage, concurrency, file I/O, and Linux-style tooling. The projects started as operating systems coursework and were cleaned up into standalone, documented codebases that are easier to review on GitHub.
 
-## Projects
+## Featured Projects
 
-### [RAID Sector Mapper](./projects/raid-sector-mapper)
+| Project | Core Concepts | What It Shows |
+| --- | --- | --- |
+| [RAID Sector Mapper](./projects/raid-sector-mapper) | RAID 0/01/10/4/5, logical-to-physical sector mapping, deterministic file output | Low-level arithmetic reasoning, exact output formatting, procedural C design |
+| [Text ZIP Compressor](./projects/text-zip-compressor) | `pthreads`, mutexes, condition variables, worker queues, `zlib` | Multithreaded systems programming, ordered output under parallel execution, performance-oriented C |
 
-Maps logical RAID stripes to physical disk sectors for RAID `0`, `01`, `10`, `4`, and `5`.
+## What This Repository Demonstrates
 
-- Focus areas: input parsing, file output, integer mapping logic, validation
-- Best for demonstrating: clean procedural C, exact output formatting, storage concepts
+- Clean C11 code organized into small, understandable modules
+- Comfort with systems topics beyond textbook exercises
+- Practical use of Linux-oriented build and runtime workflows
+- Both single-threaded and multithreaded problem solving
+- Attention to correctness, deterministic behavior, and public-facing documentation
 
-### [Text ZIP Compressor](./projects/text-zip-compressor)
+## Quick Start
 
-Compresses a directory of `.txt` files into a single archive using a pthread-based worker pool and ordered output.
+### RAID Sector Mapper
 
-- Focus areas: multithreading, synchronization, producer-consumer design, zlib integration
-- Best for demonstrating: concurrency in C, performance-oriented design, systems-level file processing
+```bash
+cd projects/raid-sector-mapper
+make
+echo "5 4 1 6 raid5.txt" | ./raid
+cat raid5.txt
+```
 
-## Repo Structure
+### Text ZIP Compressor
+
+```bash
+cd projects/text-zip-compressor
+make
+./tzip sample-data
+```
+
+This creates a `text.tzip` archive in the current directory. The Text ZIP project requires `zlib` and `pthread` support when building.
+
+## Project Summaries
+
+### RAID Sector Mapper
+
+This program reads a RAID configuration from standard input and writes a formatted mapping of RAID stripes to underlying disk sectors. It supports striping, mirroring, dedicated parity, and rotating parity layouts, making it a good example of translating storage concepts into exact, testable C code.
+
+Highlights:
+
+- Supports RAID `0`, `01`, `10`, `4`, and `5`
+- Validates configuration constraints before generating output
+- Uses helper functions and an enum-based model instead of keeping all logic inside `main`
+- Produces deterministic tab-separated output that matches assignment-style grading requirements
+
+See: [projects/raid-sector-mapper](./projects/raid-sector-mapper)
+
+### Text ZIP Compressor
+
+This project compresses a directory of `.txt` files into a single archive while preserving lexicographical file order. The implementation uses a bounded work queue and a pool of worker threads to compress files in parallel, while coordinating ordered output so correctness is preserved even under concurrency.
+
+Highlights:
+
+- Uses `pthreads` for parallel compression
+- Implements producer-consumer coordination with mutexes and condition variables
+- Preserves archive ordering despite out-of-order worker completion
+- Uses `zlib` for compression and standard POSIX APIs for file discovery and sizing
+
+See: [projects/text-zip-compressor](./projects/text-zip-compressor)
+
+## Repository Layout
 
 ```text
 projects/
   raid-sector-mapper/
+    main.c
+    Makefile
+    README.md
   text-zip-compressor/
+    main.c
+    Makefile
+    README.md
+    src/
+      serial.c
+      serial.h
 ```
 
-## Why This Repo Works for a Resume
+## Why These Projects Are Good Portfolio Material
 
-- Shows both single-threaded and multithreaded C programming
-- Covers practical systems topics instead of only toy algorithms
-- Demonstrates comfort with Linux-oriented tooling, file formats, and low-level reasoning
-- Presents school assignments in a way that is understandable to recruiters and hiring managers
+- They solve concrete systems problems instead of only algorithm exercises
+- They show comfort with memory management, file formats, and synchronization primitives
+- They are small enough to review quickly, but substantial enough to discuss in interviews
+- They give a good foundation for future additions like schedulers, shells, allocators, or file-system tools
 
-## Suggested GitHub Repo Names
-
-- `c-systems-programming-projects`
-- `c-storage-and-concurrency-projects`
-- `c-operating-systems-projects`
-
-`c-systems-programming-projects` is the strongest default because it is broad enough to grow if you add more projects later.
-
-## Resume Summary
-
-If you want a single resume line for the whole repo:
+## Resume-Ready Summary
 
 ```text
-Built C systems programming projects covering RAID sector mapping and multithreaded text compression, using file I/O, pthread synchronization, and storage-oriented data layout logic.
+Built C operating systems projects covering RAID sector mapping and multithreaded text compression, using file I/O, pthread synchronization, and storage-oriented data layout logic.
 ```
